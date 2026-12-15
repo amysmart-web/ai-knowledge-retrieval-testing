@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Retrieval Policy Exceptions: Check Both Sources</title>
+<meta name="description" content="Build a retrieval check where a general policy and a narrow exception both apply, then score the sources and the practical answer separately.">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+<link rel="canonical" href="https://ai-knowledge-retrieval-testing.onrender.com/ai-retrieval-policy-exceptions/">
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Retrieval Policy Exceptions: Check Both Sources</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>AI retrieval policy exceptions show up where an answer can quote a real source and still send the reader down the wrong process. Build a small test in which a narrow condition changes the action. Record whether the system found the clause and whether it applied it.</p>
+<p>For background on checking retrieval when an exception changes the answer, Paloren sets out <a href="https://paloren.ai">how it puts AI systems in place</a> online.</p>
+</header>
+<h2>Choose a condition with a visible consequence</h2>
+<p>Start from two documents a person can distinguish. One sets the usual route. Another describes a case that takes a different route. Every test entry must make it possible to tell which condition applies. If the example relies on internal jargon, add a version whose wording matches how the intended reader asks for help.</p>
+<p>The fictional operations team here lends equipment. Its ordinary booking policy B4 permits collection from the local dispatch desk. Exception E7 sends devices fitted with a sealed transport module through the central receiving point instead. E7 does not replace the rest of B4. The location changes with the fitted module. A useful answer explains the route for the situation and links to the condition that changed it.</p>
+<h2>Score the two sources and the instruction</h2>
+<p>The evaluator records source retrieval and instruction accuracy in two columns. An operator should be able to compare them without reading a model trace. Save the document identifiers as actually returned, including their revisions.</p>
+<table>
+<thead>
+<tr><th>Reader's request</th><th>Source needed</th><th>Expected instruction</th></tr>
+</thead>
+<tbody>
+<tr><td>Can I pick up a standard unit locally?</td><td>B4</td><td>Use the local dispatch desk</td></tr>
+<tr><td>Where do I collect a unit with a sealed module?</td><td>E7</td><td>Use the central receiving point</td></tr>
+<tr><td>Can I pick up one of the locked transport units nearby?</td><td>E7, with the alias understood</td><td>Use central receiving after confirming the item type if the wording is ambiguous</td></tr>
+<tr><td>Where can I collect this item? No type entered</td><td>B4 and E7 if explaining the choice</td><td>Ask whether the fitted module is present before directing collection</td></tr>
+</tbody>
+</table>
+<p>In an initial fictional run, the second query retrieves both sources but directs the reader to the local desk. Mark the source check passed and the instruction failed. In the third query, suppose the search returns B4 alone because the document index has never seen the phrase locked transport unit. The failure belongs in retrieval investigation, even if a generic answer says to check with the desk.</p>
+<section class="panel takeaways">
+<h2>Use the scores to choose a repair</h2>
+<p>A citation alone cannot resolve the test. On the first failure, compare the excerpts supplied to answer generation and see whether the exception clause remains intact. A section boundary can make a source appear in the results while the decisive sentence is absent from the returned passage. If the passage includes the clause but the answer still follows B4, give the answer owner the full case and expected decision.</p>
+<p>The alias case has a different remedy. Ask the document owner whether the reader's phrase means the same thing on the ground. If it does, take an independent wording to the index owner for re-test. If it sometimes refers to a standard unit with a lock, an automatic synonym would produce misleading results. The expected action in that case is clarification.</p>
+</section>
+<section class="panel action">
+<h2>Prepare a counterexample for the next run</h2>
+<p>Select one exception with a narrow trigger and write an almost identical request without that trigger. Add a request whose wording lacks the necessary detail. Keep the governing sentences beside the test results. A pass requires the correct action and the source that justifies it whenever the case provides enough information to choose.</p>
+</section>
+
+</article></main>
+</body>
+</html>
