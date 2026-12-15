@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Knowledge Retrieval Testing: Assess Search Coverage</title>
+<meta name="description" content="Assess search coverage with a fictional AI knowledge retrieval testing set that pairs queries with paraphrases, a results grid and a gap log.">
+<link rel="canonical" href="https://ai-knowledge-retrieval-testing.onrender.com/ai-knowledge-retrieval-testing/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+</style>
+
+</head>
+<body>
+<main><article>
+<h1>AI Knowledge Retrieval Testing: Assess Search Coverage</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>AI knowledge retrieval testing needs more than the questions the author expects. You will build a small case set for a fictional help library, pair each query with how users actually phrase it, score the results, and log gaps before changing anything.</p>
+<p>When testing whether paraphrased questions reach the same source, see Paloren's website for <a href="https://paloren.ai">its implementation services</a>.</p>
+<h2>A case set with paired phrasings</h2>
+<p>The library is invented. A support team keeps help articles on account security. For each source article, write the query you expect and at least one paraphrase from a different reader.</p>
+<table>
+<thead>
+<tr><th>Source article</th><th>Expected query</th><th>Paraphrase</th></tr>
+</thead>
+<tbody>
+<tr><td>Temporary access</td><td>temporary access</td><td>short-term permission</td></tr>
+<tr><td>Reset a password</td><td>reset my password</td><td>I forgot my login</td></tr>
+<tr><td>Remove a leaver</td><td>remove a leaver</td><td>account for someone who left</td></tr>
+<tr><td>Lock a shared device</td><td>lock the shared tablet</td><td>secure the common tablet</td></tr>
+</tbody>
+</table>
+<p>The last paraphrase swaps in a word the article never uses. Keep real readers' phrases, even awkward ones, since those are the cases that fail.</p>
+<h2>Run and score</h2>
+<p>For each phrasing, record where the correct article appears in the results: first, in the top three, lower, or absent.</p>
+<table>
+<thead>
+<tr><th>Query text</th><th>Result position</th><th>Score</th></tr>
+</thead>
+<tbody>
+<tr><td>temporary access</td><td>1</td><td>3</td></tr>
+<tr><td>short-term permission</td><td>not found</td><td>0</td></tr>
+<tr><td>reset my password</td><td>1</td><td>3</td></tr>
+<tr><td>I forgot my login</td><td>2</td><td>2</td></tr>
+<tr><td>remove a leaver</td><td>1</td><td>3</td></tr>
+<tr><td>account for someone who left</td><td>5</td><td>1</td></tr>
+<tr><td>lock the shared tablet</td><td>1</td><td>3</td></tr>
+<tr><td>secure the common tablet</td><td>not found</td><td>0</td></tr>
+</tbody>
+</table>
+<p>The scale is 3 for first place, 2 for second or third, 1 for fourth or lower, and 0 for absent. Total 15 out of a possible 24. More useful than the total is the pattern: every expected query scored 3, and every paraphrase scored lower.</p>
+<h2>Log the gap before touching anything</h2>
+<p>The temptation is to edit the vocabulary straight away. First write down exactly what happened.</p>
+<pre><code>Case: temporary access vs short-term permission
+Expected source: Temporary access article
+Observed: query returned two unrelated policy pages
+Hypothesis: article never uses "permission", only "access"
+Not yet changed: nothing</code></pre>
+<p>Separating the observation from the hypothesis means a reviewer can later tell whether your fix addressed the real cause. If you rewrite the article and the paraphrase works, you know. If you also change the ranking at the same time, you will not.</p>
+<h2>Choose the fix by the pattern</h2>
+<ul>
+<li>One paraphrase failing, expected query fine: add the wording to the article's synonyms or opening line.</li>
+<li>Several paraphrases failing across articles: the problem is the index or ranking, not the content.</li>
+<li>Results found but low: the article may be too long, with its key sentence far from the top.</li>
+</ul>
+<h2>Pass conditions</h2>
+<ul>
+<li>Every source article has at least two phrasings in the case set, and one comes from someone who did not write the article.</li>
+<li>Each failing case has an observation and a hypothesis recorded before any change.</li>
+<li>After a fix, the entire case set is run again, not only the failing row, to check nothing else slipped.</li>
+<li>No paraphrase scores 0 once the fixes are in.</li>
+</ul>
+<h2>A fresh set for the second run</h2>
+<p>Write four new paraphrases for the same articles without looking at the old ones, and have a colleague do the same. Run both sets. The overlap in what fails tells you whether the fix generalised. If new paraphrases fail in the same way, the content is still too narrow.</p>
+<h2>About Paloren</h2>
+<p>Paloren provides AI strategy and implementation. Read about the <a href="https://paloren.ai">company</a>.</p>
+</article></main>
+</body>
+</html>
