@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Partial Citation Mismatch Design: Specify</title>
+<meta name="description" content="Use the claim and passage rules grid for partial citation mismatch design. Compare three fictional records and check the evidence.">
+<link rel="canonical" href="https://ai-knowledge-retrieval-testing.onrender.com/ai-partial-citation-mismatch-design/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Partial Citation Mismatch Design: Specify</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>AI partial citation mismatch design deals with answers whose source supports only part of what they say. Use these fictional excerpts to decide when to split claims, keep a citation and hold back text that requires more evidence.</p>
+<p>Readers looking into partial citation mismatch can find <a href="https://paloren.ai">its AI implementation work</a> on Paloren's website.</p>
+</header>
+<h2>Set the rule for partial citation mismatch</h2>
+<p>Use passage text, status, scope and source version as inputs. Split a sentence wherever adding a clause creates a separate testable claim. The retrieval owner decides when unsupported content is withheld or sent to policy review. Exclude inferred guarantees and archived evidence from present-tense answers.</p>
+<p>Write the rule for partial citation mismatch with the retrieval owner before configuration. Mark the field in Claim A that establishes who may decide. In Claim B, pick the effective trigger for partial citation mismatch. Ask the retrieval owner to trace both inputs to the partial citation mismatch source. Log the revision for Claim A.</p>
+<h2>Claim and passage rules grid</h2>
+<p>The claim and passage rules grid uses fictional records. Stage Claim A, Claim B and Claim C in separate trials. The retrieval owner should record observations from partial citation mismatch. To replay Claim B, retain its starting revision.</p>
+<table>
+<thead>
+<tr><th>Design case</th><th>Input to keep</th><th>Intended behaviour</th></tr>
+</thead>
+<tbody>
+<tr><td>Claim A</td><td>The service handbook says field teams collect devices on Tuesdays. The generated answer adds that all requests also receive same-day confirmation.</td><td>Keep the claim about Tuesday pickups and cite the schedule passage. Require a second source for confirmation timing before publishing that promise.</td></tr>
+<tr><td>Claim B</td><td>The replacement handbook says a manager may approve a swap. A separate how-to article lists the form but gives no approval authority.</td><td>Attach the approval claim to the handbook and the form directions to the article. Keep the claim boundaries explicit in the output.</td></tr>
+<tr><td>Claim C</td><td>An earlier guide supported both the timetable and confirmation claim. It expired when the new schedule started and carries an archive marker.</td><td>Exclude the earlier guide from current answers. Preserve its reference in the exception log for the retrieval owner to review the policy gap.</td></tr>
+</tbody>
+</table>
+<p>Use Claim B to choose mandatory inputs for partial citation mismatch. Route Claim B to the retrieval owner if held. In Claim C, what event should prompt action by the retrieval owner? Keep the inputs that decide partial citation mismatch separate from evidence kept for subsequent partial citation mismatch review.</p>
+<section class="panel takeaways">
+<h2>Draw the boundary for partial citation mismatch</h2>
+<p>Take Claim A and reverse the clause order. The citation should still bind to the pickup claim and the confirmation promise should still be held. If position alone changes the verdict, preserve both runs and inspect the claim segmentation rule.</p>
+<p>Change only the decisive field in Claim C. What decision for partial citation mismatch follows now? Have the retrieval owner trace it to Claim C&#x27;s changed input. Specify the event that Claim C would leave. Send any design gaps in Claim A&#x27;s ordinary path to the retrieval owner before configuring partial citation mismatch.</p>
+</section>
+<section class="panel action">
+<h2>Record the next decision on partial citation mismatch</h2>
+<p>Give the owner one sample answer with two claims and mark which words the passage supports. Have them approve the published sentence and a trace that records the withheld claim and its missing evidence.</p>
+</section>
+<h2>About Paloren</h2>
+<p>Paloren works on <a href="https://paloren.ai">AI project delivery</a>.</p>
+</article></main>
+</body>
+</html>

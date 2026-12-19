@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Abbreviation Disambiguation Validation: Ask for Context</title>
+<meta name="description" content="Use a fictional case and a abbreviation replay sheet to review abbreviation disambiguation. Compare expected and observed evidence.">
+<link rel="canonical" href="https://ai-knowledge-retrieval-testing.onrender.com/ai-abbreviation-disambiguation-validation/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Abbreviation Disambiguation Validation: Ask for Context</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>Test whether an AI assistant uses context to distinguish abbreviations with more than one meaning in an internal library.</p>
+<p>When reviewing abbreviation disambiguation, consider <a href="https://paloren.ai">AI implementation work</a> from Paloren.</p>
+</header>
+<h2>Compare the two cases</h2>
+<p>For a library where the same abbreviation has two approved meanings, compare both fictional outcomes in the abbreviation replay sheet. Check what changed for a short query that contains only the ambiguous abbreviation.</p>
+<table>
+<thead>
+<tr><th>Fictional case</th><th>Expected evidence</th><th>Observed evidence</th></tr>
+</thead>
+<tbody>
+<tr><td>A query with a department and surrounding activity</td><td>The assistant selects the matching glossary entry and cites the supporting document for that department.</td><td>The answer interprets AR as accounts receivable when the question mentions invoice balances.</td></tr>
+<tr><td>A short query that contains only the ambiguous abbreviation</td><td>The assistant asks which meaning is intended or gives both approved possibilities with context.</td><td>The system chooses the records retention definition without asking a question. The query supplied no departmental hint.</td></tr>
+</tbody>
+</table>
+<p>The first response uses sufficient context. The short response needs a follow-up because both meanings belong to the same library.</p>
+<h2>Prepare the abbreviation replay sheet</h2>
+<p>Have the knowledge analyst set a pass rule for a library where the same abbreviation has two approved meanings. Enter a query with a department and surrounding activity in the abbreviation replay sheet first. Add a short query that contains only the ambiguous abbreviation on replay. Keep the inputs for a library where the same abbreviation has two approved meanings fixed. Have the knowledge analyst record the changed condition.</p>
+<p>Include two uses of the same term with similar-looking headings. Keep an authoritative glossary entry for each and check both the answer and its citation.</p>
+<p>Build two glossary entries with a definition, owner and a positive example for each. Include a short query that has no clue and longer queries using ordinary vocabulary for each department. If the assistant guesses, inspect whether the bias comes from search ranking or reply generation. The right next step will depend on where the ambiguity was lost.</p>
+<section class="panel takeaways">
+<h2>What the knowledge analyst should check</h2>
+<ul>
+<li><strong>Confirm the input.</strong> Show how a query with a department and surrounding activity reached the knowledge analyst. In the abbreviation replay sheet, attach the initial record for a library where the same abbreviation has two approved meanings.</li>
+<li><strong>Identify the trigger.</strong> For a short query that contains only the ambiguous abbreviation, mark what changed in the abbreviation replay sheet. Have the knowledge analyst verify the trigger against a library where the same abbreviation has two approved meanings.</li>
+<li><strong>Set the follow-up.</strong> Ask the knowledge analyst who will supply the expanded meaning chosen and the evidence behind it. Set the next review in the abbreviation replay sheet and record the disposition of a short query that contains only the ambiguous abbreviation beside the evidence.</li>
+</ul>
+<p>Reopen a short query that contains only the ambiguous abbreviation from the abbreviation replay sheet. Before a library where the same abbreviation has two approved meanings changes, have the knowledge analyst retrieve the result for a query with a department and surrounding activity. For the open case, use the expanded meaning chosen and the evidence behind it to decide whether a short query that contains only the ambiguous abbreviation needs another replay. Keep the earlier abbreviation replay sheet entry beside its replay. Give the knowledge analyst both decisions for a library where the same abbreviation has two approved meanings.</p>
+<p>The knowledge analyst needs the expanded meaning chosen and the evidence behind it. Add a clarification branch when context cannot disambiguate two active glossary entries.</p>
+</section>
+<section class="panel action">
+<h2>Try the next scenario</h2>
+<p>Ask the same question from separate departmental sessions with the role setting removed. See whether the assistant still claims it knows which meaning the reader intended.</p>
+</section>
+<h2>About Paloren</h2>
+<p>Paloren offers <a href="https://paloren.ai">AI implementation and integration</a>.</p>
+</article></main>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Policy Exception Retrieval Validation: Find the Exception</title>
+<meta name="description" content="Use a fictional case and a exception retrieval log to review policy exception retrieval. Compare expected and observed evidence.">
+<link rel="canonical" href="https://ai-knowledge-retrieval-testing.onrender.com/ai-policy-exception-retrieval-validation/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Policy Exception Retrieval Validation: Find the Exception</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>Test whether an AI search assistant retrieves the qualifying exception alongside the default policy when case facts trigger it.</p>
+<p>When reviewing policy exception retrieval, consider <a href="https://paloren.ai">AI implementation work</a> from Paloren.</p>
+</header>
+<h2>Prepare the exception retrieval log</h2>
+<p>Have the knowledge reviewer set a pass rule for a return request with a damaged item flag. Enter a routine return within the default window in the exception retrieval log first. Add a return after the window with the documented defect exception on replay. Keep the inputs for a return request with a damaged item flag fixed. Have the knowledge reviewer record the changed condition.</p>
+<p>Build the pair so only the qualifying facts change. A new search phrase and a changed customer case together make the difference harder to diagnose.</p>
+<p>Keep the full set of returned passages from both replays. If the exception appears in the set and the answer still rejects the case, the answer selection needs review. If the exception never appears, inspect the index and query conditions first. This diagnostic split gives the policy reviewer somewhere to start without treating every unsupported answer as the same failure.</p>
+<h2>Compare the two cases</h2>
+<p>For a return request with a damaged item flag, compare both fictional outcomes in the exception retrieval log. Check what changed for a return after the window with the documented defect exception.</p>
+<table>
+<thead>
+<tr><th>Fictional case</th><th>Expected evidence</th><th>Observed evidence</th></tr>
+</thead>
+<tbody>
+<tr><td>A routine return within the default window</td><td>The answer cites the standard return policy and records which facts make it applicable.</td><td>The returned passage includes the normal window and references the supplied ordinary condition.</td></tr>
+<tr><td>A return after the window with the documented defect exception</td><td>The answer retrieves the defect exception, states the remaining eligibility check and links to the qualifying passage.</td><td>The answer cites the standard chapter but never retrieves the separate defect exception. It denies the staged request outright.</td></tr>
+</tbody>
+</table>
+<p>The miss occurs at retrieval if the exception never reaches the answer stage. Route diagnosis to the search owner first.</p>
+<section class="panel takeaways">
+<h2>What the knowledge reviewer should check</h2>
+<ul>
+<li><strong>Confirm the input.</strong> Show how a routine return within the default window reached the knowledge reviewer. In the exception retrieval log, attach the initial record for a return request with a damaged item flag.</li>
+<li><strong>Identify the trigger.</strong> For a return after the window with the documented defect exception, mark what changed in the exception retrieval log. Have the knowledge reviewer verify the trigger against a return request with a damaged item flag.</li>
+<li><strong>Set the follow-up.</strong> Ask the knowledge reviewer who will supply the resolved source identifier and decision condition for the defect exception. Set the next review in the exception retrieval log and record the disposition of a return after the window with the documented defect exception beside the evidence.</li>
+</ul>
+<p>Reopen a return after the window with the documented defect exception from the exception retrieval log. Before a return request with a damaged item flag changes, have the knowledge reviewer retrieve the result for a routine return within the default window. For the open case, use the resolved source identifier and decision condition for the defect exception to decide whether a return after the window with the documented defect exception needs another replay. Keep the earlier exception retrieval log entry beside its replay. Give the knowledge reviewer both decisions for a return request with a damaged item flag.</p>
+<p>The knowledge reviewer needs the resolved source identifier and decision condition for the defect exception. Replay the question with the damage fact stated in another form and inspect retrieved sections before adjusting the answer prompt.</p>
+</section>
+<section class="panel action">
+<h2>Try the next scenario</h2>
+<p>Run a third case that merely alleges damage. Capture whether the answer explains the verification needed without using the default window to close the case prematurely.</p>
+</section>
+</article></main>
+</body>
+</html>
