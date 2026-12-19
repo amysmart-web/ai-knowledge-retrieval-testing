@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Unrelated Answer Retrieval Validation: Check the Task</title>
+<meta name="description" content="Use a fictional case and a answer relevance replay to review unrelated answer retrieval. Compare expected and observed evidence.">
+<link rel="canonical" href="https://ai-knowledge-retrieval-testing.onrender.com/ai-unrelated-answer-retrieval-validation/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Unrelated Answer Retrieval Validation: Check the Task</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>Validate unrelated answer retrieval by checking whether an AI response actually addresses the requested task even when the retrieved heading sounds relevant.</p>
+<p>When reviewing unrelated answer retrieval, consider <a href="https://paloren.ai">AI implementation work</a> from Paloren.</p>
+</header>
+<h2>Prepare the answer relevance replay</h2>
+<p>Have the retrieval evaluation lead set a pass rule for a help index containing adjacent how-to articles. Enter a query whose terms uniquely identify the correct instruction in the answer relevance replay first. Add a query that shares vocabulary with a nearby but different topic on replay. Keep the inputs for a help index containing adjacent how-to articles fixed. Have the retrieval evaluation lead record the changed condition.</p>
+<p>Record the expected outcome as an action and source rather than a list of matching words. That makes near misses easier to identify.</p>
+<p>Ask an evaluator to describe the desired action before viewing the AI answer. Capture enough of the selected passage to decide whether it refers to that same task. Shared nouns can explain a search hit; the required action is the evidence that distinguishes the correct instruction from a nearby one.</p>
+<h2>Compare the two cases</h2>
+<p>For a help index containing adjacent how-to articles, compare both fictional outcomes in the answer relevance replay. Check what changed for a query that shares vocabulary with a nearby but different topic.</p>
+<table>
+<thead>
+<tr><th>Fictional case</th><th>Expected evidence</th><th>Observed evidence</th></tr>
+</thead>
+<tbody>
+<tr><td>A query whose terms uniquely identify the correct instruction</td><td>The answer follows the requested task and cites the passage that supports it.</td><td>The search for replacing a damaged badge opens the replacement procedure and states the correct intake route.</td></tr>
+<tr><td>A query that shares vocabulary with a nearby but different topic</td><td>The answer retrieves the relevant instruction or asks which action the reader intends.</td><td>The same badge query returns instructions for renewing building access. Its title shares the word badge, but it does not address replacement.</td></tr>
+</tbody>
+</table>
+<p>The returned response is plausible in its own context. The fixture fails because it answers a different task.</p>
+<section class="panel takeaways">
+<h2>What the retrieval evaluation lead should check</h2>
+<ul>
+<li><strong>Confirm the input.</strong> Show how a query whose terms uniquely identify the correct instruction reached the retrieval evaluation lead. In the answer relevance replay, attach the initial record for a help index containing adjacent how-to articles.</li>
+<li><strong>Identify the trigger.</strong> For a query that shares vocabulary with a nearby but different topic, mark what changed in the answer relevance replay. Have the retrieval evaluation lead verify the trigger against a help index containing adjacent how-to articles.</li>
+<li><strong>Set the follow-up.</strong> Ask the retrieval evaluation lead who will supply the candidate passages and annotations for the requested action. Set the next review in the answer relevance replay and record the disposition of a query that shares vocabulary with a nearby but different topic beside the evidence.</li>
+</ul>
+<p>Reopen a query that shares vocabulary with a nearby but different topic from the answer relevance replay. Before a help index containing adjacent how-to articles changes, have the retrieval evaluation lead retrieve the result for a query whose terms uniquely identify the correct instruction. For the open case, use the candidate passages and annotations for the requested action to decide whether a query that shares vocabulary with a nearby but different topic needs another replay. Keep the earlier answer relevance replay entry beside its replay. Give the retrieval evaluation lead both decisions for a help index containing adjacent how-to articles.</p>
+<p>The retrieval evaluation lead needs the candidate passages and annotations for the requested action. Record whether the miss began at query interpretation, retrieval or answer selection and send it to the relevant owner.</p>
+</section>
+<section class="panel action">
+<h2>Try the next scenario</h2>
+<p>Replay with the most distinctive word removed. Check whether the assistant can ask a useful clarification, then provide the correct source once the reader specifies replacement.</p>
+</section>
+</article></main>
+</body>
+</html>

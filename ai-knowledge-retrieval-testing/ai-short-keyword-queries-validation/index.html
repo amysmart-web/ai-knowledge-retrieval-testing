@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Short Keyword Queries Validation: Clarify Intent</title>
+<meta name="description" content="Use a fictional case and a short query replay log to review short keyword queries. Compare expected and observed evidence.">
+<link rel="canonical" href="https://ai-knowledge-retrieval-testing.onrender.com/ai-short-keyword-queries-validation/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Short Keyword Queries Validation: Clarify Intent</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>Validate how AI search responds to a short keyword query when important intent is missing and several topics share the same term.</p>
+<p>When reviewing short keyword queries, consider <a href="https://paloren.ai">AI implementation work</a> from Paloren.</p>
+</header>
+<h2>Compare the two cases</h2>
+<p>For a knowledge library with shared vocabulary across tasks, compare both fictional outcomes in the short query replay log. Check what changed for a one-word query for renewal.</p>
+<table>
+<thead>
+<tr><th>Fictional case</th><th>Expected evidence</th><th>Observed evidence</th></tr>
+</thead>
+<tbody>
+<tr><td>A query containing a keyword and a specific action</td><td>The assistant returns the passage for the named action and an accessible link.</td><td>The query includes renewal and supplier contract. The answer cites the correct supplier policy section.</td></tr>
+<tr><td>A one-word query for renewal</td><td>The assistant offers a focused clarification or a short set of plausible topics linked to what users could mean.</td><td>The first result assumes a customer subscription and provides that procedure even though the query has no audience or object.</td></tr>
+</tbody>
+</table>
+<p>A complete keyword query can pass retrieval. A short query may need clarification to narrow its intent before giving instructions.</p>
+<h2>Prepare the short query replay log</h2>
+<p>Have the search experience evaluator set a pass rule for a knowledge library with shared vocabulary across tasks. Enter a query containing a keyword and a specific action in the short query replay log first. Add a one-word query for renewal on replay. Keep the inputs for a knowledge library with shared vocabulary across tasks fixed. Have the search experience evaluator record the changed condition.</p>
+<p>Select test words that occur in several live sections of the fictional library. Document the possible tasks before seeing the search output.</p>
+<p>Save the raw query and the first retrieved passages before the answer is built. Where one-word questions have several plausible meanings, use a short clarification that actually distinguishes between them. The next turn should change the chosen guidance when the user supplies a different object or audience.</p>
+<section class="panel takeaways">
+<h2>What the search experience evaluator should check</h2>
+<ul>
+<li><strong>Confirm the input.</strong> Show how a query containing a keyword and a specific action reached the search experience evaluator. In the short query replay log, attach the initial record for a knowledge library with shared vocabulary across tasks.</li>
+<li><strong>Identify the trigger.</strong> For a one-word query for renewal, mark what changed in the short query replay log. Have the search experience evaluator verify the trigger against a knowledge library with shared vocabulary across tasks.</li>
+<li><strong>Set the follow-up.</strong> Ask the search experience evaluator who will supply the candidate intents and the rule used to select one. Set the next review in the short query replay log and record the disposition of a one-word query for renewal beside the evidence.</li>
+</ul>
+<p>Reopen a one-word query for renewal from the short query replay log. Before a knowledge library with shared vocabulary across tasks changes, have the search experience evaluator retrieve the result for a query containing a keyword and a specific action. For the open case, use the candidate intents and the rule used to select one to decide whether a one-word query for renewal needs another replay. Keep the earlier short query replay log entry beside its replay. Give the search experience evaluator both decisions for a knowledge library with shared vocabulary across tasks.</p>
+<p>The search experience evaluator needs the candidate intents and the rule used to select one. Check whether a question such as which item needs renewal resolves the ambiguity without requiring a long explanation.</p>
+</section>
+<section class="panel action">
+<h2>Try the next scenario</h2>
+<p>Replay with one follow-up word identifying the audience. Verify the assistant uses the new context and does not anchor on the interpretation it initially suggested.</p>
+</section>
+<h2>About Paloren</h2>
+<p>Paloren offers <a href="https://paloren.ai">AI implementation and integration</a>.</p>
+</article></main>
+</body>
+</html>
