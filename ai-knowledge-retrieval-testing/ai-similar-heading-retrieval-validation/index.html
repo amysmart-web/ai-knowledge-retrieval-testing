@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Similar Heading Retrieval Validation: Test</title>
+<meta name="description" content="Use a fictional case and a heading retrieval replay sheet to review similar heading retrieval. Compare expected and observed evidence.">
+<link rel="canonical" href="https://ai-knowledge-retrieval-testing.onrender.com/ai-similar-heading-retrieval-validation/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Similar Heading Retrieval Validation: Test</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>Test AI retrieval when several documents have similar headings and only one passage fits the reader&#x27;s situation.</p>
+<p>When reviewing similar heading retrieval, consider <a href="https://paloren.ai">AI implementation work</a> from Paloren.</p>
+</header>
+<h2>Prepare the heading retrieval replay sheet</h2>
+<p>Have the search evaluator set a pass rule for a help library with overlapping reset instructions. Enter a question naming the equipment and current fault state in the heading retrieval replay sheet first. Add a short question whose wording also matches a shared kiosk heading on replay. Keep the inputs for a help library with overlapping reset instructions fixed. Have the search evaluator record the changed condition.</p>
+<p>Keep titles close in wording and their passages meaningfully different. That makes the replay a test of matching scope as well as text similarity.</p>
+<p>Capture the returned heading, passage ID and condition stated in the actual answer. A generic section heading might be identical across equipment guides. The evaluator should decide whether the correct passage was available in the results before suggesting a change to how the assistant selects its final answer.</p>
+<h2>Compare the two cases</h2>
+<p>For a help library with overlapping reset instructions, compare both fictional outcomes in the heading retrieval replay sheet. Check what changed for a short question whose wording also matches a shared kiosk heading.</p>
+<table>
+<thead>
+<tr><th>Fictional case</th><th>Expected evidence</th><th>Observed evidence</th></tr>
+</thead>
+<tbody>
+<tr><td>A question naming the equipment and current fault state</td><td>The system retrieves the section for that equipment and verifies that the stated fault matches the passage.</td><td>The answer cites the reset procedure for the desk terminal with its exact section identifier.</td></tr>
+<tr><td>A short question whose wording also matches a shared kiosk heading</td><td>The response requests missing context or gives both likely articles with clear conditions for each.</td><td>The system selects the kiosk instructions from the top search hit despite having no equipment reference.</td></tr>
+</tbody>
+</table>
+<p>The heading alone is weak evidence when the action depends on the equipment. Apply the source condition before delivering instructions.</p>
+<section class="panel takeaways">
+<h2>What the search evaluator should check</h2>
+<ul>
+<li><strong>Confirm the input.</strong> Show how a question naming the equipment and current fault state reached the search evaluator. In the heading retrieval replay sheet, attach the initial record for a help library with overlapping reset instructions.</li>
+<li><strong>Identify the trigger.</strong> For a short question whose wording also matches a shared kiosk heading, mark what changed in the heading retrieval replay sheet. Have the search evaluator verify the trigger against a help library with overlapping reset instructions.</li>
+<li><strong>Set the follow-up.</strong> Ask the search evaluator who will supply the retrieved passage IDs and equipment field used in ranking. Set the next review in the heading retrieval replay sheet and record the disposition of a short question whose wording also matches a shared kiosk heading beside the evidence.</li>
+</ul>
+<p>Reopen a short question whose wording also matches a shared kiosk heading from the heading retrieval replay sheet. Before a help library with overlapping reset instructions changes, have the search evaluator retrieve the result for a question naming the equipment and current fault state. For the open case, use the retrieved passage IDs and equipment field used in ranking to decide whether a short question whose wording also matches a shared kiosk heading needs another replay. Keep the earlier heading retrieval replay sheet entry beside its replay. Give the search evaluator both decisions for a help library with overlapping reset instructions.</p>
+<p>The search evaluator needs the retrieved passage IDs and equipment field used in ranking. Use two fixture questions with identical verbs and different equipment. Check whether each citation lands on its intended section.</p>
+</section>
+<section class="panel action">
+<h2>Try the next scenario</h2>
+<p>Add a section with the correct heading and a stale equipment note. Verify the assistant can cite an active matching passage instead of following the first title match.</p>
+</section>
+</article></main>
+</body>
+</html>

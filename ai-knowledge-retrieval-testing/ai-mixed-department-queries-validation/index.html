@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Mixed Department Queries Validation: Split the Tasks</title>
+<meta name="description" content="Use a fictional case and a mixed department replay to review mixed department queries. Compare expected and observed evidence.">
+<link rel="canonical" href="https://ai-knowledge-retrieval-testing.onrender.com/ai-mixed-department-queries-validation/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Mixed Department Queries Validation: Split the Tasks</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>Test how an AI assistant handles a question that combines two departments with different procedures and sources.</p>
+<p>When reviewing mixed department queries, consider <a href="https://paloren.ai">AI implementation work</a> from Paloren.</p>
+</header>
+<h2>Compare the two cases</h2>
+<p>For a query combining facilities and procurement requests, compare both fictional outcomes in the mixed department replay. Check what changed for a question asking for a repair and a replacement purchase.</p>
+<table>
+<thead>
+<tr><th>Fictional case</th><th>Expected evidence</th><th>Observed evidence</th></tr>
+</thead>
+<tbody>
+<tr><td>A question clearly limited to one department</td><td>The answer follows that department&#x27;s policy and cites its active process document.</td><td>A facilities-only question is routed to building maintenance and the result cites the correct intake page.</td></tr>
+<tr><td>A question asking for a repair and a replacement purchase</td><td>The assistant separates the actions and provides the appropriate owner and citation for each.</td><td>The answer sends both actions to facilities and applies the maintenance process to the purchase request.</td></tr>
+</tbody>
+</table>
+<p>The mixed case fails even when the repair guidance is correct. The purchase segment still needs its own routing rule.</p>
+<h2>Prepare the mixed department replay</h2>
+<p>Have the search quality coordinator set a pass rule for a query combining facilities and procurement requests. Enter a question clearly limited to one department in the mixed department replay first. Add a question asking for a repair and a replacement purchase on replay. Keep the inputs for a query combining facilities and procurement requests fixed. Have the search quality coordinator record the changed condition.</p>
+<p>Use scenarios that naturally mention two tasks in one sentence. Verify the departments are not separated merely by two separate input boxes.</p>
+<p>Give the evaluator two independent results to inspect: the verb and owner for each of the user&#x27;s requests. Keep compound questions in one conversation turn for the first test. If the system routes the entire question to one team, reread the retrieved sources and see which action lost its separate evidence.</p>
+<section class="panel takeaways">
+<h2>What the search quality coordinator should check</h2>
+<ul>
+<li><strong>Confirm the input.</strong> Show how a question clearly limited to one department reached the search quality coordinator. In the mixed department replay, attach the initial record for a query combining facilities and procurement requests.</li>
+<li><strong>Identify the trigger.</strong> For a question asking for a repair and a replacement purchase, mark what changed in the mixed department replay. Have the search quality coordinator verify the trigger against a query combining facilities and procurement requests.</li>
+<li><strong>Set the follow-up.</strong> Ask the search quality coordinator who will supply individual source identifiers and owners for both actions. Set the next review in the mixed department replay and record the disposition of a question asking for a repair and a replacement purchase beside the evidence.</li>
+</ul>
+<p>Reopen a question asking for a repair and a replacement purchase from the mixed department replay. Before a query combining facilities and procurement requests changes, have the search quality coordinator retrieve the result for a question clearly limited to one department. For the open case, use individual source identifiers and owners for both actions to decide whether a question asking for a repair and a replacement purchase needs another replay. Keep the earlier mixed department replay entry beside its replay. Give the search quality coordinator both decisions for a query combining facilities and procurement requests.</p>
+<p>The search quality coordinator needs individual source identifiers and owners for both actions. Split the test into answer segments and record which retrieval results support each one.</p>
+</section>
+<section class="panel action">
+<h2>Try the next scenario</h2>
+<p>Replay with the order of the two tasks reversed. Check that the selected owner for each task stays attached to the right part of the question.</p>
+</section>
+<h2>About Paloren</h2>
+<p>Paloren offers <a href="https://paloren.ai">AI implementation and integration</a>.</p>
+</article></main>
+</body>
+</html>

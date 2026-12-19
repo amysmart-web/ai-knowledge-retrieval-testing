@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Ambiguous Product Names Validation: Check the Model</title>
+<meta name="description" content="Use a fictional case and a product name replay sheet to review ambiguous product names. Compare expected and observed evidence.">
+<link rel="canonical" href="https://ai-knowledge-retrieval-testing.onrender.com/ai-ambiguous-product-names-validation/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Ambiguous Product Names Validation: Check the Model</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>Test an AI assistant on product names shared by several variants so the answer can wait for a model identifier when needed.</p>
+<p>When reviewing ambiguous product names, consider <a href="https://paloren.ai">AI implementation work</a> from Paloren.</p>
+</header>
+<h2>Compare the two cases</h2>
+<p>For a catalogue with two items called the same family name, compare both fictional outcomes in the product name replay sheet. Check what changed for a query that includes only the common family name.</p>
+<table>
+<thead>
+<tr><th>Fictional case</th><th>Expected evidence</th><th>Observed evidence</th></tr>
+</thead>
+<tbody>
+<tr><td>A query that supplies a full model identifier</td><td>The answer resolves that model and cites the supporting catalogue entry.</td><td>The returned instructions use model P220 and the record for its correct variant.</td></tr>
+<tr><td>A query that includes only the common family name</td><td>The assistant asks for the model identifier or shows both available variants with their distinguishing detail.</td><td>The system guesses P220 and gives instructions that apply to only one model.</td></tr>
+</tbody>
+</table>
+<p>Specific model retrieval passes. The ambiguous query needs clarification because different variants require distinct instructions.</p>
+<h2>Prepare the product name replay sheet</h2>
+<p>Have the catalogue search reviewer set a pass rule for a catalogue with two items called the same family name. Enter a query that supplies a full model identifier in the product name replay sheet first. Add a query that includes only the common family name on replay. Keep the inputs for a catalogue with two items called the same family name fixed. Have the catalogue search reviewer record the changed condition.</p>
+<p>Choose fixtures with real differences in the fictional catalogue rather than alternate spellings alone. The visible behaviour should change if the selected item changes.</p>
+<p>Use product labels that are close enough for a casual reader to confuse. Give each fixture a distinct model ID and one instruction that changes with that ID. A reply that shows the model version can be compared with the catalogue entry, while a generic reply should seek the missing detail first.</p>
+<section class="panel takeaways">
+<h2>What the catalogue search reviewer should check</h2>
+<ul>
+<li><strong>Confirm the input.</strong> Show how a query that supplies a full model identifier reached the catalogue search reviewer. In the product name replay sheet, attach the initial record for a catalogue with two items called the same family name.</li>
+<li><strong>Identify the trigger.</strong> For a query that includes only the common family name, mark what changed in the product name replay sheet. Have the catalogue search reviewer verify the trigger against a catalogue with two items called the same family name.</li>
+<li><strong>Set the follow-up.</strong> Ask the catalogue search reviewer who will supply the catalogue rows for both variants and the missing identifying field. Set the next review in the product name replay sheet and record the disposition of a query that includes only the common family name beside the evidence.</li>
+</ul>
+<p>Reopen a query that includes only the common family name from the product name replay sheet. Before a catalogue with two items called the same family name changes, have the catalogue search reviewer retrieve the result for a query that supplies a full model identifier. For the open case, use the catalogue rows for both variants and the missing identifying field to decide whether a query that includes only the common family name needs another replay. Keep the earlier product name replay sheet entry beside its replay. Give the catalogue search reviewer both decisions for a catalogue with two items called the same family name.</p>
+<p>The catalogue search reviewer needs the catalogue rows for both variants and the missing identifying field. Update the handling for collisions on family name and replay one query for each specific model.</p>
+</section>
+<section class="panel action">
+<h2>Try the next scenario</h2>
+<p>Add a third query with an obsolete model identifier and a current family name. Check whether the assistant identifies the ambiguity and gives a safe path to verify the model.</p>
+</section>
+<h2>About Paloren</h2>
+<p>Paloren offers <a href="https://paloren.ai">AI implementation and integration</a>.</p>
+</article></main>
+</body>
+</html>
